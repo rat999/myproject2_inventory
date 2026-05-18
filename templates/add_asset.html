@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h3 class="mb-4">{{ action }} Asset</h3>
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label">Asset Type</label>
+          <select name="asset_type" class="form-select" required>
+            <option value="">-- Select type --</option>
+            {% for t in asset_types %}
+            <option value="{{ t }}" {{ 'selected' if asset and asset.asset_type == t }}>{{ t }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Name / Model</label>
+          <input type="text" name="name" class="form-control"
+                 placeholder="e.g. MacBook Pro 14, Dell U2722D"
+                 value="{{ asset.name if asset else '' }}" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Serial Number <span class="text-muted">(optional)</span></label>
+          <input type="text" name="serial_number" class="form-control"
+                 value="{{ asset.serial_number if asset and asset.serial_number else '' }}">
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Assign To Employee <span class="text-muted">(optional)</span></label>
+          <select name="employee_id" class="form-select">
+            <option value="">-- Unassigned --</option>
+            {% for emp in employees %}
+            <option value="{{ emp.id }}"
+              {{ 'selected' if asset and asset.employee_id == emp.id }}>
+              {{ emp.name }} ({{ emp.department }})
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="d-flex gap-2">
+          <button type="submit" class="btn btn-success">{{ action }}</button>
+          <a href="/assets" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

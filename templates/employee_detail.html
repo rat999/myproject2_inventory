@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>{{ employee.name }}</h2>
+  <div>
+    <a href="/employees/{{ employee.id }}/edit" class="btn btn-outline-secondary me-1">Edit</a>
+    <a href="/employees" class="btn btn-outline-dark">Back</a>
+  </div>
+</div>
+
+<div class="card p-3 mb-4">
+  <dl class="row mb-0">
+    <dt class="col-sm-3">Department</dt>
+    <dd class="col-sm-9">{{ employee.department }}</dd>
+    <dt class="col-sm-3">Location</dt>
+    <dd class="col-sm-9">{{ employee.location }}</dd>
+  </dl>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h5>Assigned Assets ({{ employee.assets | length }})</h5>
+  <a href="/assets/add" class="btn btn-sm btn-success">+ Add Asset</a>
+</div>
+
+{% if employee.assets %}
+<div class="card">
+  <table class="table table-hover mb-0">
+    <thead class="table-light">
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Serial #</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for asset in employee.assets %}
+      <tr>
+        <td><span class="badge bg-secondary">{{ asset.asset_type }}</span></td>
+        <td>{{ asset.name }}</td>
+        <td class="text-muted">{{ asset.serial_number or '—' }}</td>
+        <td class="text-end">
+          <a href="/assets/{{ asset.id }}/edit" class="btn btn-sm btn-outline-secondary">Edit</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="text-muted">No assets assigned. <a href="/assets/add">Add one.</a></p>
+{% endif %}
+{% endblock %}

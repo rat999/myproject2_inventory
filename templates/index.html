@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row g-3 mb-4">
+  <div class="col-sm-6 col-lg-3">
+    <a href="/employees" class="text-decoration-none">
+      <div class="card stat-card p-3" style="border-color:#0d6efd;cursor:pointer">
+        <div class="text-muted small">Employees</div>
+        <div class="fs-2 fw-bold text-primary">{{ total_employees }}</div>
+      </div>
+    </a>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <a href="/assets" class="text-decoration-none">
+      <div class="card stat-card p-3" style="border-color:#198754;cursor:pointer">
+        <div class="text-muted small">Total Assets</div>
+        <div class="fs-2 fw-bold text-success">{{ total_assets }}</div>
+      </div>
+    </a>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <a href="/assets?filter=assigned" class="text-decoration-none">
+      <div class="card stat-card p-3" style="border-color:#6f42c1;cursor:pointer">
+        <div class="text-muted small">Assigned</div>
+        <div class="fs-2 fw-bold" style="color:#6f42c1">{{ assigned }}</div>
+      </div>
+    </a>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <a href="/assets?filter=unassigned" class="text-decoration-none">
+      <div class="card stat-card p-3" style="border-color:#dc3545;cursor:pointer">
+        <div class="text-muted small">Unassigned</div>
+        <div class="fs-2 fw-bold text-danger">{{ unassigned }}</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5 class="mb-3">Assets by Type</h5>
+      <table class="table table-sm mb-0">
+        {% for type, count in asset_counts.items() %}
+        <tr style="cursor:pointer" onclick="window.location='/assets?type={{ type }}'">
+          <td>{{ type }}</td>
+          <td><span class="badge bg-secondary">{{ count }}</span></td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5 class="mb-3">Quick Actions</h5>
+      <div class="d-grid gap-2">
+        <a href="/employees/add" class="btn btn-outline-primary">+ Add Employee</a>
+        <a href="/assets/add" class="btn btn-outline-success">+ Add Asset</a>
+        <a href="/employees" class="btn btn-outline-secondary">View All Employees</a>
+        <a href="/assets" class="btn btn-outline-secondary">View All Assets</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
